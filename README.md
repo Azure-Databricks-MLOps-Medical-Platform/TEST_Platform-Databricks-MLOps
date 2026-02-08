@@ -127,7 +127,6 @@ pandas
 numpy
 Pillow
 ```
-
 ## 🔗 Related Repositories
 
 | Repository | Description |
@@ -137,6 +136,37 @@ Pillow
 | `ambulance-vital-monitor/` | 구급차 바이탈 모니터 앱 |
 | `emergency-room-dashboard/` | 응급실 대시보드 |
 | `LLM as Judge Pipeline/` | LLM-as-a-Judge 평가 파이프라인 |
+
+## 🔄 Databricks 레포 vs TEST_Platform 비교
+
+> **이 레포는 `Databricks/` 레포의 노트북 코드가 실제로 동작함을 로컬에서 검증하는 환경입니다.**
+
+### ✅ 동일한 결과를 얻는 부분 (로직 동일)
+
+| 단계 | Databricks 노트북 (Spark) | TEST_Platform 로컬 (Pandas) |
+|------|--------------------------|---------------------------|
+| **Bronze** | `10_Bronze_Ingestion.ipynb` | `run_databricks_pipeline.py` |
+| **Silver** | `20_Silver_Refinement.ipynb` | 동일 로직 (Risk Score 계산식, 이상치 범위) |
+| **Gold** | `30_Gold_Aggregation.ipynb` | 동일 로직 (groupBy → agg, 트렌드 분석) |
+| **BioMedCLIP** | `42_BioMedCLIP_Matching.ipynb` | 동일 모델 + 동일 후보 진단 10개 |
+| **MLflow** | `50_MLflow_Experiment_Setup.ipynb` | 동일 실험 구조 (Image_Analysis + Risk_Prediction) |
+
+### ⚠️ 환경 차이
+
+| 항목 | Databricks 클러스터 | TEST_Platform 로컬 |
+|------|-------------------|-------------------|
+| 처리 엔진 | **Spark + Photon Engine** | Pandas (단일 CPU) |
+| 저장소 | **Delta Lake (ADLS Gen2)** | Parquet (로컬 파일) |
+| GPU | 클러스터 GPU 가능 | CPU only (추론 4.8s) |
+| 거버넌스 | **Unity Catalog** | 없음 (파일 기반) |
+| GMAI-VL | GPU로 실행 가능 | ❌ 미실행 (GPU 필요) |
+| OpenAI SOAP | API 키로 실행 | ❌ 미실행 (키 필요) |
+| LLM-as-Judge | GPT-4 평가 | ❌ 미실행 (키 필요) |
+
+> 💡 **데이터 처리 로직과 AI 추론 결과는 동일합니다.** 차이는 Spark vs Pandas (처리 엔진)와 Delta Lake vs Parquet (저장 포맷)뿐이며, 같은 데이터에 같은 변환을 적용하므로 결과 값은 동일합니다.
+
+---
+
 
 ## 📋 Deferred Tasks
 
