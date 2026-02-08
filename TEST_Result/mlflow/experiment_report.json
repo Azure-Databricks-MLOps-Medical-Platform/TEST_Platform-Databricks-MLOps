@@ -1,0 +1,43 @@
+{
+  "tracking_uri": "file:///C:/Users/EL073/Downloads/2nd_team06/TestResult/mlflow/mlruns",
+  "experiments": [
+    {
+      "experiment": "DMD_Medical_AI/Image_Analysis",
+      "run_id": "ada4776e6bcd484f88d48af8006f8bc3",
+      "run_name": "biomedclip_chest_xray_kimcs",
+      "params": {
+        "device": "cpu",
+        "embedding_dim": "512",
+        "image_size": "224x224",
+        "model_name": "BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+        "num_candidates": "10",
+        "patient_id": "M00001"
+      },
+      "metrics": {
+        "inference_time_sec": 4.82,
+        "model_load_time_sec": 20.324,
+        "top_similarity": 0.380172
+      },
+      "status": "FINISHED"
+    },
+    {
+      "experiment": "DMD_Medical_AI/Risk_Prediction",
+      "run_id": "11a888a9ede7416a8b6325986423128f",
+      "run_name": "risk_score_vitals_kimcs",
+      "params": {
+        "algorithm": "rule_based_scoring",
+        "features": "heartRate,bpSys,spo2",
+        "patient_id": "M00001",
+        "scoring_version": "20_Silver_Refinement_v1"
+      },
+      "metrics": {
+        "avg_heart_rate": 105.627,
+        "avg_spo2": 91.896,
+        "max_risk_score": 0.5,
+        "overall_risk_score": 0.227,
+        "record_count": 48.0
+      },
+      "status": "FINISHED"
+    }
+  ]
+}

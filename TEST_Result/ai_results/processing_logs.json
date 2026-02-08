@@ -1,0 +1,110 @@
+[
+  {
+    "stage": "INIT",
+    "detail": "Bronze Layer Ingestion 시작",
+    "timestamp": "2026-02-08T14:26:04.548980",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "BRONZE",
+    "detail": "적재 완료: vital_logs=48, medical_records=5, dicom=1, emergency=1",
+    "timestamp": "2026-02-08T14:26:04.641881",
+    "elapsed_sec": 0.093
+  },
+  {
+    "stage": "INIT",
+    "detail": "Silver Layer Refinement 시작",
+    "timestamp": "2026-02-08T14:26:04.642418",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "SILVER",
+    "detail": "정제 완료: null제거=0, outlier제거=0, dedup=0, risk분포={'Warning': 24, 'Normal': 15, 'Critical': 9}",
+    "timestamp": "2026-02-08T14:26:04.678147",
+    "elapsed_sec": 0.034
+  },
+  {
+    "stage": "INIT",
+    "detail": "Gold Layer Aggregation 시작",
+    "timestamp": "2026-02-08T14:26:04.678734",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "GOLD",
+    "detail": "집계 완료: avg_HR=105.6, avg_SpO2=91.9%, risk=0.227, trend=rising",
+    "timestamp": "2026-02-08T14:26:04.712105",
+    "elapsed_sec": 0.033
+  },
+  {
+    "stage": "INIT",
+    "detail": "BioMedCLIP AI Inference 시작",
+    "timestamp": "2026-02-08T14:26:04.715012",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "AI_LOAD",
+    "detail": "PyTorch + PIL 로드 완료",
+    "timestamp": "2026-02-08T14:26:09.581526",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "AI_LOAD",
+    "detail": "BioMedCLIP 모델 + PubMedBERT Tokenizer 로드 완료",
+    "timestamp": "2026-02-08T14:26:29.906739",
+    "elapsed_sec": 20.324
+  },
+  {
+    "stage": "AI_PREPROCESS",
+    "detail": "이미지 전처리 완료: C:\\Users\\EL073\\Downloads\\2nd_team06\\TestData\\patient_kimcs\\images\\M00001_CXR_20260208.jpeg",
+    "timestamp": "2026-02-08T14:26:29.967842",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "AI_INFERENCE",
+    "detail": "BioMedCLIP 추론 완료 (10 candidates)",
+    "timestamp": "2026-02-08T14:26:34.795083",
+    "elapsed_sec": 4.82
+  },
+  {
+    "stage": "AI_COMPLETE",
+    "detail": "BioMedCLIP 분석 결과 저장 완료",
+    "timestamp": "2026-02-08T14:26:34.800775",
+    "elapsed_sec": 30.083
+  },
+  {
+    "stage": "INIT",
+    "detail": "MLflow Experiment Tracking 시작",
+    "timestamp": "2026-02-08T14:26:34.800775",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "MLFLOW",
+    "detail": "실험 생성: DMD_Medical_AI/Image_Analysis (ID: 541071530002087507)",
+    "timestamp": "2026-02-08T14:26:37.524364",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "MLFLOW",
+    "detail": "실험 생성: DMD_Medical_AI/Risk_Prediction (ID: 821061778214292780)",
+    "timestamp": "2026-02-08T14:26:37.568629",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "MLFLOW",
+    "detail": "BioMedCLIP 실험 기록 완료 (run_id: ada4776e6bcd484f88d48af8006f8bc3)",
+    "timestamp": "2026-02-08T14:26:38.015965",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "MLFLOW",
+    "detail": "Risk Prediction 실험 기록 완료 (run_id: 11a888a9ede7416a8b6325986423128f)",
+    "timestamp": "2026-02-08T14:26:38.115069",
+    "elapsed_sec": null
+  },
+  {
+    "stage": "MLFLOW_COMPLETE",
+    "detail": "MLflow 실험 트래킹 완료 (2 runs)",
+    "timestamp": "2026-02-08T14:26:38.289706",
+    "elapsed_sec": 3.488
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "patient_id": "M00001",
+  "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+  "image_file": "M00001_CXR_20260208.jpeg",
+  "top_diagnosis": "Pleural effusion, bilateral",
+  "top_similarity": 0.380172,
+  "urgency_level": "STABLE",
+  "differential_diagnoses": [
+    {
+      "diagnosis": "Pleural effusion, bilateral",
+      "similarity": 0.380172
+    },
+    {
+      "diagnosis": "Bacterial pneumonia with consolidation",
+      "similarity": 0.368021
+    },
+    {
+      "diagnosis": "Acute ischemic stroke with middle cerebral artery occlusion",
+      "similarity": 0.349984
+    },
+    {
+      "diagnosis": "Normal chest radiograph, no acute pathology",
+      "similarity": 0.344366
+    },
+    {
+      "diagnosis": "Pneumothorax with mediastinal shift",
+      "similarity": 0.330279
+    }
+  ],
+  "all_similarities": [
+    {
+      "diagnosis": "Pleural effusion, bilateral",
+      "similarity": 0.380172
+    },
+    {
+      "diagnosis": "Bacterial pneumonia with consolidation",
+      "similarity": 0.368021
+    },
+    {
+      "diagnosis": "Acute ischemic stroke with middle cerebral artery occlusion",
+      "similarity": 0.349984
+    },
+    {
+      "diagnosis": "Normal chest radiograph, no acute pathology",
+      "similarity": 0.344366
+    },
+    {
+      "diagnosis": "Pneumothorax with mediastinal shift",
+      "similarity": 0.330279
+    },
+    {
+      "diagnosis": "Pulmonary embolism with right ventricular strain",
+      "similarity": 0.286245
+    },
+    {
+      "diagnosis": "Acute myocardial infarction with ST elevation",
+      "similarity": 0.271858
+    },
+    {
+      "diagnosis": "COPD exacerbation with hyperinflation",
+      "similarity": 0.255402
+    },
+    {
+      "diagnosis": "Lung abscess with air-fluid level",
+      "similarity": 0.253337
+    },
+    {
+      "diagnosis": "Pulmonary tuberculosis with cavitary lesion",
+      "similarity": 0.218978
+    }
+  ],
+  "clinical_context": "Patient vitals: HR 106 bpm, BP 137/87 mmHg, SpO2 91.9%. Imaging findings: Pleural effusion, bilateral.",
+  "model_load_time_sec": 20.324,
+  "inference_time_sec": 4.82,
+  "timestamp": "2026-02-08T14:26:34.796339",
+  "device": "cpu",
+  "image_size": [
+    1152,
+    760
+  ]
+}

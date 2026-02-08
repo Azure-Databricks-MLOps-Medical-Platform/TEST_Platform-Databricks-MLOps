@@ -1,0 +1,50 @@
+2026-02-08 14:26:04,548 [INFO] [INIT] Bronze Layer Ingestion 시작
+2026-02-08 14:26:04,641 [INFO] [BRONZE] 적재 완료: vital_logs=48, medical_records=5, dicom=1, emergency=1 (0.093s)
+2026-02-08 14:26:04,642 [INFO] [INIT] Silver Layer Refinement 시작
+2026-02-08 14:26:04,678 [INFO] [SILVER] 정제 완료: null제거=0, outlier제거=0, dedup=0, risk분포={'Warning': 24, 'Normal': 15, 'Critical': 9} (0.034s)
+2026-02-08 14:26:04,678 [INFO] [INIT] Gold Layer Aggregation 시작
+2026-02-08 14:26:04,712 [INFO] [GOLD] 집계 완료: avg_HR=105.6, avg_SpO2=91.9%, risk=0.227, trend=rising (0.033s)
+2026-02-08 14:26:04,715 [INFO] [INIT] BioMedCLIP AI Inference 시작
+2026-02-08 14:26:09,581 [INFO] [AI_LOAD] PyTorch + PIL 로드 완료
+2026-02-08 14:26:21,299 [INFO] Parsing model identifier. Schema: hf-hub, Identifier: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+2026-02-08 14:26:21,299 [INFO] Attempting to load config from HF Hub: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+2026-02-08 14:26:22,045 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/open_clip_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:22,063 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/open_clip_config.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:22,067 [INFO] Loaded model config from HF Hub: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+2026-02-08 14:26:22,268 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/open_clip_model.safetensors "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:22,474 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/open_clip_pytorch_model.bin "HTTP/1.1 302 Found"
+2026-02-08 14:26:22,478 [INFO] Found default weights file on HF Hub: C:\Users\EL073\.cache\huggingface\hub\models--microsoft--BiomedCLIP-PubMedBERT_256-vit_base_patch16_224\snapshots\9f341de24bfb00180f1b847274256e9b65a3a32e\open_clip_pytorch_model.bin
+2026-02-08 14:26:22,478 [INFO] Instantiating model architecture: CustomTextCLIP
+2026-02-08 14:26:24,296 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:24,307 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract/d673b8835373c6fa116d6d8006b33d48734e305d/config.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:26,150 [INFO] Loading full pretrained weights from: C:\Users\EL073\.cache\huggingface\hub\models--microsoft--BiomedCLIP-PubMedBERT_256-vit_base_patch16_224\snapshots\9f341de24bfb00180f1b847274256e9b65a3a32e\open_clip_pytorch_model.bin
+2026-02-08 14:26:27,364 [INFO] Final image preprocessing configuration set: {'size': (224, 224), 'mode': 'RGB', 'mean': [0.48145466, 0.4578275, 0.40821073], 'std': [0.26862954, 0.26130258, 0.27577711], 'interpolation': 'bicubic', 'resize_mode': 'shortest', 'fill_color': 0}
+2026-02-08 14:26:27,365 [INFO] Model hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224 creation process complete.
+2026-02-08 14:26:27,565 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/config.json "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:27,828 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:27,830 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-02-08 14:26:27,839 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:27,857 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:28,116 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:28,125 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:28,336 [INFO] HTTP Request: GET https://huggingface.co/api/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:28,554 [INFO] HTTP Request: GET https://huggingface.co/api/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-02-08 14:26:28,763 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:28,772 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/tokenizer.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:28,789 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/tokenizer.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:29,016 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/tokenizer.model "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:29,237 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:29,507 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-08 14:26:29,514 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:29,531 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/9f341de24bfb00180f1b847274256e9b65a3a32e/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-02-08 14:26:29,751 [INFO] HTTP Request: HEAD https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-02-08 14:26:29,906 [INFO] [AI_LOAD] BioMedCLIP 모델 + PubMedBERT Tokenizer 로드 완료 (20.324s)
+2026-02-08 14:26:29,967 [INFO] [AI_PREPROCESS] 이미지 전처리 완료: C:\Users\EL073\Downloads\2nd_team06\TestData\patient_kimcs\images\M00001_CXR_20260208.jpeg
+2026-02-08 14:26:34,795 [INFO] [AI_INFERENCE] BioMedCLIP 추론 완료 (10 candidates) (4.820s)
+2026-02-08 14:26:34,800 [INFO] [AI_COMPLETE] BioMedCLIP 분석 결과 저장 완료 (30.083s)
+2026-02-08 14:26:34,800 [INFO] [INIT] MLflow Experiment Tracking 시작
+2026-02-08 14:26:37,524 [INFO] [MLFLOW] 실험 생성: DMD_Medical_AI/Image_Analysis (ID: 541071530002087507)
+2026-02-08 14:26:37,568 [INFO] [MLFLOW] 실험 생성: DMD_Medical_AI/Risk_Prediction (ID: 821061778214292780)
+2026-02-08 14:26:38,015 [INFO] [MLFLOW] BioMedCLIP 실험 기록 완료 (run_id: ada4776e6bcd484f88d48af8006f8bc3)
+2026-02-08 14:26:38,115 [INFO] [MLFLOW] Risk Prediction 실험 기록 완료 (run_id: 11a888a9ede7416a8b6325986423128f)
+2026-02-08 14:26:38,289 [INFO] [MLFLOW_COMPLETE] MLflow 실험 트래킹 완료 (2 runs) (3.488s)
